@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { sanityFetch } from "../../../../sanity/lib/fetch";
 import { SOBRE_IRIA_QUERY } from "../../../../sanity/lib/queries";
-import { ENGLISH_FOLDERS } from "@/lib/recursos";
+import { ENGLISH_SECTIONS } from "@/lib/recursos";
 import {
   AuthorData,
   buildBreadcrumbSchema,
@@ -78,43 +78,50 @@ export default async function ForeignersResourcesPage() {
             open its documents.
           </p>
 
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {ENGLISH_FOLDERS.map((f) =>
-              f.folderUrl ? (
-                <a
-                  key={f.carrier}
-                  href={f.folderUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block p-5 rounded-xl border border-warm-brown/15 dark:border-warm-brown/30 hover:border-rif-rojo dark:hover:border-rif-rojo transition"
-                >
-                  <div className="text-lg font-medium text-ink dark:text-cream-light leading-snug">
-                    {f.carrier}
-                  </div>
-                  {f.contents && f.contents.length > 0 ? (
-                    <div className="mt-1 text-sm text-warm-brown dark:text-cream-light/75">
-                      {f.contents.join(" · ")}
+          {ENGLISH_SECTIONS.map((section) => (
+            <section key={section.key} className="mt-10 first-of-type:mt-8">
+              <h2 className="text-sm font-medium uppercase tracking-wider text-rif-rojo">
+                {section.title}
+              </h2>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {section.folders.map((f) =>
+                  f.folderUrl ? (
+                    <a
+                      key={`${section.key}-${f.carrier}`}
+                      href={f.folderUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group block p-5 rounded-xl border border-warm-brown/15 dark:border-warm-brown/30 hover:border-rif-rojo dark:hover:border-rif-rojo transition"
+                    >
+                      <div className="text-lg font-medium text-ink dark:text-cream-light leading-snug">
+                        {f.carrier}
+                      </div>
+                      {f.contents && f.contents.length > 0 ? (
+                        <div className="mt-1 text-sm text-warm-brown dark:text-cream-light/75">
+                          {f.contents.join(" · ")}
+                        </div>
+                      ) : null}
+                      <span className="mt-3 inline-block text-sm font-medium text-rif-rojo group-hover:underline whitespace-nowrap">
+                        Open documents →
+                      </span>
+                    </a>
+                  ) : (
+                    <div
+                      key={`${section.key}-${f.carrier}`}
+                      className="p-5 rounded-xl border border-dashed border-warm-brown/20 dark:border-warm-brown/30"
+                    >
+                      <div className="text-lg font-medium text-ink/70 dark:text-cream-light/70 leading-snug">
+                        {f.carrier}
+                      </div>
+                      <span className="mt-3 inline-block text-sm text-warm-brown/80 dark:text-cream-light/60">
+                        Documents coming soon
+                      </span>
                     </div>
-                  ) : null}
-                  <span className="mt-3 inline-block text-sm font-medium text-rif-rojo group-hover:underline whitespace-nowrap">
-                    Open documents →
-                  </span>
-                </a>
-              ) : (
-                <div
-                  key={f.carrier}
-                  className="p-5 rounded-xl border border-dashed border-warm-brown/20 dark:border-warm-brown/30"
-                >
-                  <div className="text-lg font-medium text-ink/70 dark:text-cream-light/70 leading-snug">
-                    {f.carrier}
-                  </div>
-                  <span className="mt-3 inline-block text-sm text-warm-brown/80 dark:text-cream-light/60">
-                    Documents coming soon
-                  </span>
-                </div>
-              )
-            )}
-          </div>
+                  )
+                )}
+              </div>
+            </section>
+          ))}
 
           <div className="mt-10 rounded-xl border border-warm-brown/15 dark:border-warm-brown/30 p-5 sm:p-6">
             <p className="font-medium text-ink dark:text-cream-light">
