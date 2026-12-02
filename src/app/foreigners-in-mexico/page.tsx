@@ -154,6 +154,21 @@ export default async function ForeignersInMexicoPage() {
             <Link href="/" className="hover:underline">Home</Link>
             {" / "}Foreigners in Mexico
           </p>
+          {/* Franja para clientes: arriba del título para que en el celular
+              se vea sin hacer scroll. Lleva a la página de documentos, que va
+              aparte para no mezclar al cliente con la página de venta. */}
+          <Link
+            href="/foreigners-in-mexico/resources"
+            className="group mt-6 flex items-center justify-between gap-4 rounded-xl border border-warm-brown/15 border-l-4 border-l-rif-rojo dark:border-warm-brown/30 dark:border-l-rif-rojo px-4 py-3 sm:px-5 sm:py-4 hover:border-rif-rojo transition"
+          >
+            <span className="text-sm sm:text-base text-ink dark:text-cream-light">
+              <strong className="font-semibold">Already a client?</strong>{" "}
+              Claim forms, policy terms and brochures in English.
+            </span>
+            <span className="shrink-0 rounded-full bg-rif-rojo text-white px-4 py-2 text-sm font-medium group-hover:opacity-90 transition">
+              Documents →
+            </span>
+          </Link>
           <h1 className="mt-6 font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.05] text-ink dark:text-cream-light">
             Strategic financial planning for foreigners building a life in Mexico.
           </h1>

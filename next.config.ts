@@ -139,6 +139,9 @@ const nextConfig: NextConfig = {
       // extranjeros, no la portada en español.
       { source: "/english", destination: "/foreigners-in-mexico", permanent: true },
       { source: "/english/", destination: "/foreigners-in-mexico", permanent: true },
+      // Link corto para guías y WhatsApp: iriatalan.com.mx/english/resources.
+      { source: "/english/resources", destination: "/foreigners-in-mexico/resources", permanent: true },
+      { source: "/english/resources/", destination: "/foreigners-in-mexico/resources", permanent: true },
       // Post viejo del WordPress ("¿Sabes qué es la AFORE?"): Bing lo tiene
       // registrado y hoy da 404. Su intención es la definición, así que va al
       // término del glosario.

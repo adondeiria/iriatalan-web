@@ -176,7 +176,7 @@ export function SiteHeader({ siteName }: Props) {
           {/* Desktop nav — curated 5 items */}
           <nav
             className={
-              "hidden md:flex items-center gap-9 text-[13px] tracking-wide transition-colors duration-500 " +
+              "hidden md:flex items-center gap-5 lg:gap-7 xl:gap-9 text-[13px] tracking-wide transition-colors duration-500 " +
               (overHero ? "text-cream-light/85" : "text-cream-light/85")
             }
           >
@@ -263,7 +263,9 @@ export function SiteHeader({ siteName }: Props) {
                 (overHero ? "hover:text-cream-light" : "hover:text-cream-light")
               }
             >
-              EN
+              {/* Completo desde lg; en tablet (md) no cabe junto al CTA. */}
+              <span className="lg:hidden">EN</span>
+              <span className="hidden lg:inline">English</span>
             </Link>
           </nav>
 
@@ -462,7 +464,7 @@ export function SiteHeader({ siteName }: Props) {
                 lang="en"
                 className="block text-lg font-medium text-ink"
               >
-                EN · Foreigners in Mexico
+                English · Foreigners in Mexico
               </Link>
             </div>
           </nav>
