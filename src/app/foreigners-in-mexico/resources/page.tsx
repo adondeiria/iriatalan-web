@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { sanityFetch } from "../../../../sanity/lib/fetch";
 import { SOBRE_IRIA_QUERY } from "../../../../sanity/lib/queries";
-import { ENGLISH_FOLDERS_PUBLISHED } from "@/lib/recursos";
+import { ENGLISH_FOLDERS } from "@/lib/recursos";
 import {
   AuthorData,
   buildBreadcrumbSchema,
@@ -16,6 +16,7 @@ import { WA_MESSAGES, waHref } from "@/lib/whatsapp";
 // Página para clientes, aparte de la página de venta /foreigners-in-mexico:
 // quien llega aquí casi siempre tiene un siniestro o busca su póliza, así que
 // las aseguradoras van primero y la ayuda por WhatsApp justo debajo.
+// El soporte de siniestros es SOLO para clientes: el copy debe decirlo.
 // Link corto: /english/resources (redirect en next.config.ts).
 
 const PATH = "/foreigners-in-mexico/resources";
@@ -77,9 +78,9 @@ export default async function ForeignersResourcesPage() {
             open its documents.
           </p>
 
-          {ENGLISH_FOLDERS_PUBLISHED.length > 0 ? (
-            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {ENGLISH_FOLDERS_PUBLISHED.map((f) => (
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {ENGLISH_FOLDERS.map((f) =>
+              f.folderUrl ? (
                 <a
                   key={f.carrier}
                   href={f.folderUrl}
@@ -99,16 +100,29 @@ export default async function ForeignersResourcesPage() {
                     Open documents →
                   </span>
                 </a>
-              ))}
-            </div>
-          ) : null}
+              ) : (
+                <div
+                  key={f.carrier}
+                  className="p-5 rounded-xl border border-dashed border-warm-brown/20 dark:border-warm-brown/30"
+                >
+                  <div className="text-lg font-medium text-ink/70 dark:text-cream-light/70 leading-snug">
+                    {f.carrier}
+                  </div>
+                  <span className="mt-3 inline-block text-sm text-warm-brown/80 dark:text-cream-light/60">
+                    Documents coming soon
+                  </span>
+                </div>
+              )
+            )}
+          </div>
 
           <div className="mt-10 rounded-xl border border-warm-brown/15 dark:border-warm-brown/30 p-5 sm:p-6">
             <p className="font-medium text-ink dark:text-cream-light">
-              Filing a claim or can&apos;t find a document?
+              For our clients only
             </p>
             <p className="mt-1 text-warm-brown dark:text-cream-light/85">
-              Message me and I&apos;ll help you with your insurer.
+              Claim support is exclusive to our clients. If you&apos;re already one,
+              message us and we&apos;ll help you with your insurer.
             </p>
             <a
               href={waHref(whatsapp, WA_MESSAGES.claimHelp)}
@@ -116,7 +130,7 @@ export default async function ForeignersResourcesPage() {
               rel="noopener noreferrer"
               className="mt-4 inline-flex items-center justify-center rounded-full bg-rif-rojo text-white px-6 py-3 font-medium hover:opacity-90 transition"
             >
-              WhatsApp me
+              WhatsApp us
             </a>
           </div>
 

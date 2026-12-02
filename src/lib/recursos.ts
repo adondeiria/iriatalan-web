@@ -235,7 +235,7 @@ export const RECURSOS_HUB_DESCRIPTION =
 /**
  * Carpeta ENGLISH de OneDrive de cada aseguradora: una por aseguradora, no por
  * plan. Se muestran en /foreigners-in-mexico/resources. Si folderUrl es null
- * la tarjeta no aparece, para ir llenándolas una por una.
+ * la tarjeta aparece sin link, como "Documents coming soon".
  * Link: OneDrive → Compartir → Cualquier persona → Puede ver → Copiar.
  */
 export type EnglishFolder = {
@@ -251,6 +251,10 @@ export const ENGLISH_FOLDERS: EnglishFolder[] = [
     folderUrl: "https://1drv.ms/f/c/c5dad4108e03d046/IgDxgmgG-OcqTqOFkk5b9hx5AU5gXdbmQg1Gb_pTGEMevZI",
     contents: ["Invoice request"],
   },
+  { carrier: "Bupa", folderUrl: null },
+  { carrier: "GNP", folderUrl: null },
+  { carrier: "MetLife", folderUrl: null },
+  { carrier: "Seguros Monterrey New York Life", folderUrl: null },
 ];
 
 export const ENGLISH_FOLDERS_PUBLISHED = ENGLISH_FOLDERS.filter(
