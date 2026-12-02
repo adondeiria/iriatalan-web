@@ -234,7 +234,7 @@ export const RECURSOS_HUB_DESCRIPTION =
 
 /**
  * Carpeta ENGLISH de OneDrive de cada aseguradora: una por aseguradora, no por
- * plan. Se muestran en /foreigners-in-mexico#resources. Si folderUrl es null
+ * plan. Se muestran en /foreigners-in-mexico/resources. Si folderUrl es null
  * la tarjeta no aparece, para ir llenándolas una por una.
  * Link: OneDrive → Compartir → Cualquier persona → Puede ver → Copiar.
  */

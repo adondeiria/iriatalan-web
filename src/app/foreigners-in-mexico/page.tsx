@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ENGLISH_FOLDERS_PUBLISHED } from "@/lib/recursos";
 import Link from "next/link";
 
 import { sanityFetch } from "../../../sanity/lib/fetch";
@@ -155,36 +154,21 @@ export default async function ForeignersInMexicoPage() {
             <Link href="/" className="hover:underline">Home</Link>
             {" / "}Foreigners in Mexico
           </p>
-          {/* Franja para clientes con un siniestro: arriba del título para que
-              en el celular se vea sin hacer scroll. Discreta para no competir
-              con el CTA de venta. */}
-          {ENGLISH_FOLDERS_PUBLISHED.length > 0 ? (
-            <div className="mt-6 rounded-xl border border-warm-brown/15 border-l-4 border-l-rif-rojo dark:border-warm-brown/30 dark:border-l-rif-rojo px-4 py-3 sm:px-5 sm:py-4">
-              <p className="text-sm sm:text-base text-ink dark:text-cream-light">
-                <strong className="font-semibold">Filing a claim?</strong>{" "}
-                Forms and claim guides in English:
-              </p>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                {ENGLISH_FOLDERS_PUBLISHED.map((f) => (
-                  <a
-                    key={f.carrier}
-                    href={f.folderUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center rounded-full bg-rif-rojo text-white px-4 py-2 text-sm font-medium hover:opacity-90 transition"
-                  >
-                    {f.carrier} documents →
-                  </a>
-                ))}
-                <a
-                  href="#resources"
-                  className="px-2 py-2 text-sm font-medium text-rif-rojo underline-offset-4 hover:underline"
-                >
-                  Need help?
-                </a>
-              </div>
-            </div>
-          ) : null}
+          {/* Franja para clientes: arriba del título para que en el celular
+              se vea sin hacer scroll. Lleva a la página de documentos, que va
+              aparte para no mezclar al cliente con la página de venta. */}
+          <Link
+            href="/foreigners-in-mexico/resources"
+            className="group mt-6 flex items-center justify-between gap-4 rounded-xl border border-warm-brown/15 border-l-4 border-l-rif-rojo dark:border-warm-brown/30 dark:border-l-rif-rojo px-4 py-3 sm:px-5 sm:py-4 hover:border-rif-rojo transition"
+          >
+            <span className="text-sm sm:text-base text-ink dark:text-cream-light">
+              <strong className="font-semibold">Already a client?</strong>{" "}
+              Claim forms, policy terms and brochures in English.
+            </span>
+            <span className="shrink-0 rounded-full bg-rif-rojo text-white px-4 py-2 text-sm font-medium group-hover:opacity-90 transition">
+              Documents →
+            </span>
+          </Link>
           <h1 className="mt-6 font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.05] text-ink dark:text-cream-light">
             Strategic financial planning for foreigners building a life in Mexico.
           </h1>
@@ -217,67 +201,6 @@ export default async function ForeignersInMexicoPage() {
             >
               Meet Iria
             </Link>
-          </div>
-        </section>
-
-        <section
-          id="resources"
-          className="scroll-mt-24 px-6 py-10 sm:py-14 border-t border-warm-brown/15 dark:border-warm-brown/30 bg-cream/40 dark:bg-coffee/20"
-        >
-          <div className="max-w-4xl mx-auto w-full">
-            <h2 className="font-serif text-2xl sm:text-3xl tracking-tight leading-tight">
-              Filing a claim? Forms &amp; guides in English
-            </h2>
-            <p className="mt-4 text-warm-brown dark:text-cream-light/85 leading-relaxed max-w-2xl">
-              Choose your insurer to open its documents. If you need one that
-              isn&apos;t here, write to me.
-            </p>
-            {ENGLISH_FOLDERS_PUBLISHED.length > 0 ? (
-              <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {ENGLISH_FOLDERS_PUBLISHED.map((f) => (
-                  <a
-                    key={f.carrier}
-                    href={f.folderUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block p-4 rounded-xl border border-warm-brown/15 dark:border-warm-brown/30 bg-white/60 dark:bg-transparent hover:border-rif-rojo dark:hover:border-rif-rojo transition"
-                  >
-                    <div className="font-medium text-ink dark:text-cream-light leading-snug">
-                      {f.carrier}
-                    </div>
-                    {f.contents && f.contents.length > 0 ? (
-                      <div className="mt-1 text-sm text-warm-brown dark:text-cream-light/75">
-                        {f.contents.join(" · ")}
-                      </div>
-                    ) : null}
-                    <span className="mt-3 inline-block text-sm font-medium text-rif-rojo group-hover:underline whitespace-nowrap">
-                      Open documents →
-                    </span>
-                  </a>
-                ))}
-              </div>
-            ) : null}
-            <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
-              <a
-                href={waHref(whatsapp, WA_MESSAGES.claimHelp)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-full border border-rif-rojo text-rif-rojo px-6 py-3 font-medium hover:bg-rif-rojo hover:text-white transition"
-              >
-                Help with my claim · WhatsApp
-              </a>
-            </div>
-            <p className="mt-6 text-sm text-warm-brown dark:text-cream-light/75 leading-relaxed max-w-2xl">
-              Not a client yet?{" "}
-              <a
-                href={ctaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-rif-rojo underline-offset-4 hover:underline"
-              >
-                Schedule an introductory call →
-              </a>
-            </p>
           </div>
         </section>
 
@@ -663,7 +586,6 @@ export default async function ForeignersInMexicoPage() {
             </div>
           </div>
         </section>
-
 
         <section className="px-6 py-10 sm:py-16 border-t border-warm-brown/15 dark:border-warm-brown/30">
           <div className="max-w-4xl mx-auto w-full">

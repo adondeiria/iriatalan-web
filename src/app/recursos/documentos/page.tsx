@@ -255,7 +255,7 @@ export default async function DocumentosPage({
               y canales de atención de las seis compañías con las que trabajo.
             </p>
             <Link
-              href="/foreigners-in-mexico#resources"
+              href="/foreigners-in-mexico/resources"
               lang="en"
               className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-champagne hover:text-cream-light transition-colors"
             >

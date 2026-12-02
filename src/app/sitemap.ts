@@ -47,6 +47,7 @@ const STATIC_ROUTES: Array<{ path: string; priority: number }> = [
   { path: "/personas/mexicanos-en-el-extranjero", priority: 0.85 },
   // Páginas en inglés (International Families).
   { path: "/foreigners-in-mexico", priority: 0.85 },
+  { path: "/foreigners-in-mexico/resources", priority: 0.6 },
   { path: "/international-health-insurance", priority: 0.8 },
   { path: "/retirement-planning", priority: 0.8 },
   { path: "/guia", priority: 0.8 },
