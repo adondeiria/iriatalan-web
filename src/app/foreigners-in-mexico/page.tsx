@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ENGLISH_FOLDERS_PUBLISHED } from "@/lib/recursos";
 import Link from "next/link";
 
 import { sanityFetch } from "../../../sanity/lib/fetch";
@@ -187,6 +188,15 @@ export default async function ForeignersInMexicoPage() {
               Meet Iria
             </Link>
           </div>
+          <p className="mt-6 text-sm text-warm-brown dark:text-cream-light/75">
+            Already a client?{" "}
+            <a
+              href="#resources"
+              className="font-medium text-rif-rojo underline-offset-4 hover:underline"
+            >
+              Insurance documents in English →
+            </a>
+          </p>
         </section>
 
         <section className="px-6 py-10 sm:py-16 border-t border-warm-brown/15 dark:border-warm-brown/30">
@@ -569,6 +579,52 @@ export default async function ForeignersInMexicoPage() {
                 </p>
               </Link>
             </div>
+          </div>
+        </section>
+
+        <section
+          id="resources"
+          className="scroll-mt-24 px-6 py-10 sm:py-16 border-t border-warm-brown/15 dark:border-warm-brown/30"
+        >
+          <div className="max-w-4xl mx-auto w-full">
+            <h2 className="font-serif text-2xl sm:text-3xl tracking-tight leading-tight">
+              Insurance documents in English
+            </h2>
+            <p className="mt-4 text-warm-brown dark:text-cream-light/85 leading-relaxed max-w-2xl">
+              Forms and documents in English from the insurers I work with. If
+              you need one that isn&apos;t here, write to me.
+            </p>
+            {ENGLISH_FOLDERS_PUBLISHED.length > 0 ? (
+              <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {ENGLISH_FOLDERS_PUBLISHED.map((f) => (
+                  <a
+                    key={f.carrier}
+                    href={f.folderUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block p-4 rounded-xl border border-warm-brown/15 dark:border-warm-brown/30 hover:border-rif-rojo dark:hover:border-rif-rojo transition"
+                  >
+                    <div className="font-medium text-ink dark:text-cream-light leading-snug">
+                      {f.carrier}
+                    </div>
+                    <span className="mt-3 inline-block text-sm font-medium text-rif-rojo group-hover:underline whitespace-nowrap">
+                      View documents →
+                    </span>
+                  </a>
+                ))}
+              </div>
+            ) : null}
+            <p className="mt-8 text-warm-brown dark:text-cream-light/85 leading-relaxed max-w-2xl">
+              Not sure your current policy covers what you need in Mexico?{" "}
+              <a
+                href={ctaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-rif-rojo underline-offset-4 hover:underline"
+              >
+                Schedule an introductory call →
+              </a>
+            </p>
           </div>
         </section>
 

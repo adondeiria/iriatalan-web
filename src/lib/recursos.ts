@@ -227,3 +227,26 @@ export const RECURSOS_HUB_ITEMS: readonly RecursoHubItem[] = [
 export const RECURSOS_HUB_DESCRIPTION =
   "Guías, artículos, herramientas y documentos oficiales para entender tus " +
   "seguros, planear tu retiro y proteger tu patrimonio con mayor claridad.";
+
+// =========================================================
+// DOCUMENTOS EN INGLÉS (una carpeta ENGLISH por aseguradora)
+// =========================================================
+
+/**
+ * Carpeta ENGLISH de OneDrive de cada aseguradora: una por aseguradora, no por
+ * plan. Se muestran en /foreigners-in-mexico#resources. Si folderUrl es null
+ * la tarjeta no aparece, para ir llenándolas una por una.
+ * Link: OneDrive → Compartir → Cualquier persona → Puede ver → Copiar.
+ */
+export type EnglishFolder = {
+  carrier: string;
+  folderUrl: string | null;
+};
+
+export const ENGLISH_FOLDERS: EnglishFolder[] = [
+  { carrier: "AXA", folderUrl: "https://1drv.ms/f/c/c5dad4108e03d046/IgDxgmgG-OcqTqOFkk5b9hx5AU5gXdbmQg1Gb_pTGEMevZI" },
+];
+
+export const ENGLISH_FOLDERS_PUBLISHED = ENGLISH_FOLDERS.filter(
+  (f): f is EnglishFolder & { folderUrl: string } => Boolean(f.folderUrl)
+);

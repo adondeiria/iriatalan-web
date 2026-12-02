@@ -254,6 +254,13 @@ export default async function DocumentosPage({
               Condiciones generales, formatos, directorios médicos, tabuladores
               y canales de atención de las seis compañías con las que trabajo.
             </p>
+            <Link
+              href="/foreigners-in-mexico#resources"
+              lang="en"
+              className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-champagne hover:text-cream-light transition-colors"
+            >
+              Documents in English →
+            </Link>
           </div>
         </section>
 
