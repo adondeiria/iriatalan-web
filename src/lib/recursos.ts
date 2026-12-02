@@ -249,7 +249,7 @@ export const ENGLISH_FOLDERS: EnglishFolder[] = [
   {
     carrier: "AXA",
     folderUrl: "https://1drv.ms/f/c/c5dad4108e03d046/IgDxgmgG-OcqTqOFkk5b9hx5AU5gXdbmQg1Gb_pTGEMevZI",
-    contents: ["Invoice request"],
+    contents: ["Claims guide", "Invoice request"],
   },
   { carrier: "Bupa", folderUrl: null },
   { carrier: "GNP", folderUrl: null },
