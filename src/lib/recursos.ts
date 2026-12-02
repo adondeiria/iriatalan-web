@@ -234,28 +234,65 @@ export const RECURSOS_HUB_DESCRIPTION =
 
 /**
  * Carpeta ENGLISH de OneDrive de cada aseguradora: una por aseguradora, no por
- * plan. Se muestran en /foreigners-in-mexico/resources. Si folderUrl es null
- * la tarjeta aparece sin link, como "Documents coming soon".
+ * plan. Se muestran en /foreigners-in-mexico/resources, agrupadas por ramo
+ * (ENGLISH_SECTIONS). Si folderUrl es null la tarjeta aparece sin link, como
+ * "Documents coming soon".
  * Link: OneDrive → Compartir → Cualquier persona → Puede ver → Copiar.
  */
 export type EnglishFolder = {
+  /** Aseguradora, o un título genérico cuando el material no es de una sola. */
   carrier: string;
   folderUrl: string | null;
   /** Lo que de verdad hay en la carpeta. Solo listar lo que ya está subido. */
   contents?: string[];
 };
 
-export const ENGLISH_FOLDERS: EnglishFolder[] = [
+export type EnglishSection = {
+  key: "medical" | "car" | "life";
+  title: string;
+  folders: EnglishFolder[];
+};
+
+export const ENGLISH_SECTIONS: EnglishSection[] = [
   {
-    carrier: "AXA",
-    folderUrl: "https://1drv.ms/f/c/c5dad4108e03d046/IgDxgmgG-OcqTqOFkk5b9hx5AU5gXdbmQg1Gb_pTGEMevZI",
-    contents: ["Claims guide", "Invoice request"],
+    key: "medical",
+    title: "Medical insurance",
+    folders: [
+      {
+        carrier: "AXA",
+        folderUrl: "https://1drv.ms/f/c/c5dad4108e03d046/IgDxgmgG-OcqTqOFkk5b9hx5AU5gXdbmQg1Gb_pTGEMevZI",
+        contents: ["Claims guide", "Invoice request"],
+      },
+      { carrier: "Bupa", folderUrl: null },
+      {
+        carrier: "GNP",
+        folderUrl: "https://1drv.ms/f/c/c5dad4108e03d046/IgAtBFSMf4m0SYZ7rIi9hnorAXGoMhSt7AiagriBJu92B4A",
+        contents: ["Claims guide"],
+      },
+      { carrier: "MetLife", folderUrl: null },
+      { carrier: "Seguros Monterrey New York Life", folderUrl: null },
+    ],
   },
-  { carrier: "Bupa", folderUrl: null },
-  { carrier: "GNP", folderUrl: null },
-  { carrier: "MetLife", folderUrl: null },
-  { carrier: "Seguros Monterrey New York Life", folderUrl: null },
+  {
+    key: "car",
+    title: "Car insurance",
+    folders: [
+      { carrier: "AXA", folderUrl: null },
+      { carrier: "Allianz", folderUrl: null },
+      { carrier: "GNP", folderUrl: null },
+    ],
+  },
+  {
+    // Iria (2026-12-02): vida son 2 guías generales, no una carpeta por aseguradora.
+    key: "life",
+    title: "Life insurance",
+    folders: [{ carrier: "Life insurance guides", folderUrl: null }],
+  },
 ];
+
+export const ENGLISH_FOLDERS: EnglishFolder[] = ENGLISH_SECTIONS.flatMap(
+  (s) => s.folders
+);
 
 export const ENGLISH_FOLDERS_PUBLISHED = ENGLISH_FOLDERS.filter(
   (f): f is EnglishFolder & { folderUrl: string } => Boolean(f.folderUrl)
