@@ -241,10 +241,16 @@ export const RECURSOS_HUB_DESCRIPTION =
 export type EnglishFolder = {
   carrier: string;
   folderUrl: string | null;
+  /** Lo que de verdad hay en la carpeta. Solo listar lo que ya está subido. */
+  contents?: string[];
 };
 
 export const ENGLISH_FOLDERS: EnglishFolder[] = [
-  { carrier: "AXA", folderUrl: "https://1drv.ms/f/c/c5dad4108e03d046/IgDxgmgG-OcqTqOFkk5b9hx5AU5gXdbmQg1Gb_pTGEMevZI" },
+  {
+    carrier: "AXA",
+    folderUrl: "https://1drv.ms/f/c/c5dad4108e03d046/IgDxgmgG-OcqTqOFkk5b9hx5AU5gXdbmQg1Gb_pTGEMevZI",
+    contents: ["Invoice request"],
+  },
 ];
 
 export const ENGLISH_FOLDERS_PUBLISHED = ENGLISH_FOLDERS.filter(

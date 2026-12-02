@@ -65,6 +65,9 @@ export const WA_MESSAGES = {
     "Hi Iria, I'm on your International Health Insurance page and I'd like a quote.",
   foreignersInMexico:
     "Hi Iria, I'm on your Foreigners in Mexico page and I'd like advice on coverage in Mexico.",
+  /** Cliente con un siniestro que llega por la franja de documentos en inglés. */
+  claimHelp:
+    "Hi Iria, I'm your client and I need help with an insurance claim.",
   retirementPlanning:
     "Hi Iria, I'm on your Retirement Planning page and I'd like to start a retirement plan.",
 } as const;
