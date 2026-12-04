@@ -257,20 +257,31 @@ export const ENGLISH_SECTIONS: EnglishSection[] = [
   {
     key: "medical",
     title: "Medical insurance",
+    // Ligas de SOLO VER (2026-12-04). Las anteriores de AXA y GNP eran de
+    // edición: antes de publicar una liga, abrirla sin sesión y confirmar que
+    // OneDrive no muestra "Create or upload".
     folders: [
       {
         carrier: "AXA",
-        folderUrl: "https://1drv.ms/f/c/c5dad4108e03d046/IgDxgmgG-OcqTqOFkk5b9hx5AU5gXdbmQg1Gb_pTGEMevZI",
-        contents: ["Claims guide", "Invoice request"],
+        folderUrl: "https://1drv.ms/f/c/c5dad4108e03d046/IgBG0AOOENTaIIDFAAIAAAAAAXJ1e-moqvbkFUIAHs5yCJs",
+        contents: ["Plans", "Invoice request"],
       },
       { carrier: "Bupa", folderUrl: null },
       {
         carrier: "GNP",
-        folderUrl: "https://1drv.ms/f/c/c5dad4108e03d046/IgAtBFSMf4m0SYZ7rIi9hnorAXGoMhSt7AiagriBJu92B4A",
-        contents: ["Claims guide"],
+        folderUrl: "https://1drv.ms/f/c/c5dad4108e03d046/IgBG0AOOENTaIIDFUgIAAAAAATH1SE8OmYEjz6zTWOD8Wk0",
+        contents: ["Claims guide", "Plans", "Claim forms"],
       },
-      { carrier: "MetLife", folderUrl: null },
-      { carrier: "Seguros Monterrey New York Life", folderUrl: null },
+      {
+        carrier: "MetLife",
+        folderUrl: "https://1drv.ms/f/c/c5dad4108e03d046/IgBiGF6Wu9TaR5Nx0XL2cuR-AQo4xMnx3CU8HXaEjNV874A",
+        contents: ["Claims guide", "Policy terms", "Brochures", "Claim forms"],
+      },
+      {
+        carrier: "Seguros Monterrey New York Life",
+        folderUrl: "https://1drv.ms/f/c/c5dad4108e03d046/IgBG0AOOENTaIIDFKAMAAAAAAVQ5j0zm1f3cpmYXQK3Mq3Y",
+        contents: ["Claims guide", "Policy terms", "Brochures", "Claim forms"],
+      },
     ],
   },
   {
