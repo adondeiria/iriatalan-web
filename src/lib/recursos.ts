@@ -266,7 +266,7 @@ export const ENGLISH_SECTIONS: EnglishSection[] = [
         folderUrl: "https://1drv.ms/f/c/c5dad4108e03d046/IgBG0AOOENTaIIDFAAIAAAAAAXJ1e-moqvbkFUIAHs5yCJs",
         contents: ["Plans", "Invoice request"],
       },
-      { carrier: "Bupa", folderUrl: null },
+      { carrier: "Bupa", folderUrl: "https://1drv.ms/f/c/c5dad4108e03d046/IgBG0AOOENTaIIDFywEAAAAAAbTLkZiBQoYfAD_q-XEh6d8", contents: ["International plans", "National plans"] },
       {
         carrier: "GNP",
         folderUrl: "https://1drv.ms/f/c/c5dad4108e03d046/IgBG0AOOENTaIIDFUgIAAAAAATH1SE8OmYEjz6zTWOD8Wk0",
