@@ -80,7 +80,7 @@ export default async function ForeignersResourcesPage() {
 
           {ENGLISH_SECTIONS.map((section) => (
             <section key={section.key} className="mt-10 first-of-type:mt-8">
-              <h2 className="text-sm font-medium uppercase tracking-wider text-rif-rojo">
+              <h2 className="font-serif text-2xl sm:text-3xl tracking-tight leading-tight text-ink dark:text-cream-light border-b border-rif-rojo/40 pb-2">
                 {section.title}
               </h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
