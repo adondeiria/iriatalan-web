@@ -159,13 +159,13 @@ export default async function ForeignersInMexicoPage() {
               aparte para no mezclar al cliente con la página de venta. */}
           <Link
             href="/foreigners-in-mexico/resources"
-            className="group mt-6 flex items-center justify-between gap-4 rounded-xl border border-warm-brown/15 border-l-4 border-l-rif-rojo dark:border-warm-brown/30 dark:border-l-rif-rojo px-4 py-3 sm:px-5 sm:py-4 hover:border-rif-rojo transition"
+            className="group mt-6 flex flex-col items-start sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-warm-brown/15 border-l-4 border-l-rif-rojo dark:border-warm-brown/30 dark:border-l-rif-rojo px-5 py-5 sm:px-7 sm:py-6 hover:border-rif-rojo transition"
           >
-            <span className="text-sm sm:text-base text-ink dark:text-cream-light">
+            <span className="text-lg sm:text-xl leading-snug text-ink dark:text-cream-light">
               <strong className="font-semibold">Already a client?</strong>{" "}
               Claim forms, policy terms and brochures in English.
             </span>
-            <span className="shrink-0 rounded-full bg-rif-rojo text-white px-4 py-2 text-sm font-medium group-hover:opacity-90 transition">
+            <span className="shrink-0 rounded-full bg-rif-rojo text-white px-5 py-2.5 sm:px-6 sm:py-3 text-base sm:text-lg font-medium group-hover:opacity-90 transition">
               Documents →
             </span>
           </Link>
