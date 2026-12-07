@@ -248,7 +248,7 @@ export type EnglishFolder = {
 };
 
 export type EnglishSection = {
-  key: "medical" | "car" | "life";
+  key: "medical" | "health" | "car" | "life";
   title: string;
   folders: EnglishFolder[];
 };
@@ -283,6 +283,12 @@ export const ENGLISH_SECTIONS: EnglishSection[] = [
         contents: ["Claims guide", "Policy terms", "Brochures", "Claim forms"],
       },
     ],
+  },
+  {
+    // Iria (2026-12-06): Keralty PlanMed es otro tipo de servicio, va aparte.
+    key: "health",
+    title: "Health plans",
+    folders: [{ carrier: "AXA Keralty PlanMed", folderUrl: null }],
   },
   {
     key: "car",
